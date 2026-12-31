@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#35121f">
+<title>OUR 2027 | حكايتنا مستمرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--wine:#35121f;--wine2:#572237;--rose:#d99aaa;--pink:#f0cbd4;--cream:#fff7ef;--gold:#d7b77a;--muted:#d9bbc2;--glass:rgba(255,247,239,.075)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% -10%,#71344a 0%,#421a2b 42%,#210d17 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f7dce3 1px,transparent 1px);background-size:31px 31px}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 34px}
+.top{width:min(760px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px auto 18px}
+.brand{font-family:'Amiri',serif;letter-spacing:2px;color:var(--pink);font-size:18px}
+.tools{display:flex;gap:8px}
+.tool{border:1px solid #e8bdca55;background:#ffffff0c;color:var(--cream);border-radius:999px;padding:8px 12px;font-size:12px}
+.progress-wrap{width:min(760px,100%);height:4px;background:#ffffff20;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .5s ease}
+main{width:min(760px,100%);flex:1;display:flex;align-items:center;justify-content:center}
+.screen{width:100%;text-align:center;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:14px}
+h1,h2{font-family:'Amiri',serif;font-weight:700;line-height:1.35;margin:0 0 16px}
+h1{font-size:clamp(35px,8vw,58px);color:#fff4f0}
+h2{font-size:clamp(29px,6.5vw,43px);color:#fff4f0}
+.lead{font-size:clamp(15px,3.8vw,18px);line-height:2.15;color:#f3dfe2;max-width:650px;margin:0 auto 25px;white-space:pre-line}
+.small{font-size:13px;color:var(--muted);line-height:1.9}
+.ornament{color:var(--gold);font-size:23px;margin:12px 0 18px;letter-spacing:10px}
+.panel{border:1px solid #e7bdca40;background:linear-gradient(145deg,#fff1 0%,#ffffff08 100%);box-shadow:0 20px 70px #14060c55;border-radius:25px;padding:clamp(22px,5vw,42px);backdrop-filter:blur(10px)}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:25px}
+.primary,.secondary,.choice{border:0;border-radius:999px;padding:13px 25px;transition:.2s;min-height:48px}
+.primary{background:linear-gradient(120deg,#e8b6c3,#d48da3);color:#35121f;font-weight:800;box-shadow:0 8px 25px #d48da344}
+.primary:active,.secondary:active,.choice:active{transform:scale(.97)}
+.secondary{background:#ffffff0d;border:1px solid #f4d5dd55;color:var(--cream)}
+.choice{background:#ffffff0d;border:1px solid #f4d5dd44;color:var(--cream);border-radius:16px;padding:13px 15px;text-align:center}
+.choice.selected{background:#d99aaa2b;border-color:var(--gold);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:20px auto}
+.story{max-width:650px;margin:0 auto;text-align:right;line-height:2.25;font-size:16px;color:#f8e8e9;white-space:pre-line}
+.story p{margin:0 0 14px}
+.range{width:min(500px,100%);accent-color:var(--rose);margin:24px auto 12px;display:block}
+.percent{font-family:'Amiri',serif;font-size:52px;color:var(--gold)}
+.envelopes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto;max-width:620px}
+.envelope{border:1px solid #e7bdca55;background:#ffffff0b;border-radius:18px;padding:18px 8px;color:var(--cream);min-height:130px}
+.envelope .symbol{display:block;font-size:34px;margin-bottom:7px}
+.envelope.opened{background:#d99aaa22;border-color:var(--gold)}
+.envelope:disabled{opacity:1}
+.gift{font-size:68px;display:block;margin:10px auto 20px;filter:drop-shadow(0 7px 16px #e7aebe55)}
+.footer{color:#caaab3;font-size:11px;margin-top:25px;text-align:center}
+.note{font-size:12px;color:#d8bac2;margin-top:14px}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff4ef;color:#421a2b;padding:10px 16px;border-radius:20px;font-size:12px;box-shadow:0 8px 30px #0004;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+#toast.show{opacity:1}
+@media(max-width:480px){.top{margin-bottom:14px}.tools{gap:5px}.tool{padding:7px 9px}.grid{grid-template-columns:1fr}.envelopes{gap:7px}.envelope{font-size:12px;padding:13px 5px;min-height:116px}.story{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.screen.in{animation:appear .65s ease both}.screen:not(.in){animation:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stage{font-size:11px;color:var(--muted);margin:-18px 0 18px}
+.vol{width:64px;accent-color:var(--gold)}
+.links{display:flex;gap:18px;justify-content:center;margin-top:16px}
+.link{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:8px}
+.choice.selected::before{content:"✓ "}
+.envelope{position:relative;overflow:hidden;padding-top:62px!important}
+.envelope::before{content:"";position:absolute;inset:0 0 auto;height:52px;background:linear-gradient(#e8b6c344,#d48da322);clip-path:polygon(0 0,100% 0,50% 100%);transition:.5s}
+.envelope.opened::before{height:14px}
+.envelope .symbol{position:absolute;top:28px;left:0;right:0;font-size:24px}
+.box{position:relative;width:130px;height:105px;margin:34px auto 28px}
+.box i{position:absolute;background:linear-gradient(90deg,#d48da3 42%,#d7b77a 42% 58%,#d48da3 58%);border-radius:6px}
+.box .base{inset:35px 8px 0}.box .lid{inset:12px 0 auto;height:26px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.box.open .lid{transform:translateY(-30px) rotate(-14deg)}
+.sky{display:block;width:100%;height:150px}
+.fly{position:fixed;bottom:-30px;pointer-events:none;animation:fly 2.6s ease-in forwards;z-index:9}
+@keyframes fly{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+.modal{position:fixed;inset:0;background:#14060cd9;display:grid;place-items:center;padding:20px;z-index:20}
+.modal .panel{background:var(--wine2);text-align:center;max-width:360px}
+.reply{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">OUR 2027 ✦</div>
+    <div class="tools">
+      <button class="tool" id="musicBtn" type="button">♫ تشغيل الموسيقى</button>
+      <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="مستوى الصوت">
+      <button class="tool" id="fullBtn" type="button" aria-label="ملء الشاشة">⛶</button>
+    </div>
+  </header>
+  <div class="progress-wrap" aria-label="تقدم الرحلة"><div class="progress" id="progress"></div></div>
+  <div class="stage" id="stage"></div>
+  <main><section id="screen" class="screen" aria-live="polite"></section></main>
+  <div class="links"><button class="link" id="backBtn" type="button">رجوع خطوة</button><button class="link" id="resetBtn" type="button">نبدأ من الأول</button></div>
+  <div class="footer">صُنعت بكل الحب ❤️ · OUR 2027</div>
+</div>
+<audio id="music" preload="none" loop src="https://files.catbox.moe/bu5ki9.mp3"></audio>
+<div id="toast" role="status"></div>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="تأكيد البداية من الأول"><div class="panel"><p>متأكدة إنك عايزة تبدئي الرحلة من الأول؟<br>كل اختياراتك هتتمسح</p><div class="actions"><button class="secondary" id="noReset" type="button">لا، خليني هنا</button><button class="primary" id="yesReset" type="button">آه، ابدئي من الأول</button></div></div></div>
+<script>
+(() => {
+  'use strict';
+  const KEY='our2027_progress_v1';
+  const music=document.getElementById('music');
+  const screen=document.getElementById('screen');
+  const progress=document.getElementById('progress');
+  const musicBtn=document.getElementById('musicBtn');
+  const fresh=()=>({step:0,opened:[],answers:[null,null,null,null],percent:70,love:null,quiz:false,gift:false});
+  let state=fresh();
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){
+    const int=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+    if(int(d.step,8))state.step=d.step;
+    if(Array.isArray(d.opened))state.opened=[...new Set(d.opened.filter(i=>int(i,2)))];
+    if(Array.isArray(d.answers))state.answers=[0,1,2,3].map(i=>int(d.answers[i],3)?d.answers[i]:null);
+    if(int(d.percent,100)&&d.percent%10===0)state.percent=d.percent;
+    if(d.love==='yes'||d.love==='no')state.love=d.love;
+    state.quiz=d.quiz===true&&state.answers.every(a=>a!==null);
+    state.gift=d.gift===true;
+  }}catch(e){}
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps=9;
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){};progress.style.width=((Math.min(state.step,8)+1)/steps*100)+'%';};
+  let tt;const toast=(msg)=>{clearTimeout(tt);const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');tt=setTimeout(()=>t.classList.remove('show'),2600);};
+  const safeText=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function typeText(el,text){if(still)return;el.style.minHeight=el.offsetHeight+'px';const c=Array.from(text);let i=0;const tick=()=>{if(!el.isConnected)return;el.textContent=c.slice(0,++i).join('');if(i<c.length)setTimeout(tick,28)};tick();}
+  function hearts(){if(still)return;for(let i=0;i<18;i++){const h=document.createElement('span');h.className='fly';h.textContent=['❤️','💗','💞','✨'][i%4];h.style.left=Math.random()*95+'%';h.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),3600);}}
+  function sky(){const c=document.getElementById('sky'),w=c.width=c.clientWidth,h=c.height=150,x=c.getContext('2d');
+    x.font='bold '+Math.min(130,w/2.6)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('2027',w/2,h/2);
+    const px=x.getImageData(0,0,w,h).data,pts=[];for(let y=0;y<h;y+=4)for(let i=0;i<w;i+=4)if(px[(y*w+i)*4+3]>128)pts.push([i,y,Math.random()*w,Math.random()*h]);
+    let t0;const draw=t=>{if(!c.isConnected)return;t0??=t;const k=still?1:Math.min(1,(t-t0)/2600),e=1-(1-k)**3;x.clearRect(0,0,w,h);pts.forEach((p,n)=>{x.fillStyle=n%3?'#d7b77a':'#f0cbd4';x.globalAlpha=k<1||still?1:.7+.3*Math.sin(t/600+n);x.fillRect(p[2]+(p[0]-p[2])*e,p[3]+(p[1]-p[3])*e,2.4,2.4)});if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);}
+  function storyHtml(text){return text.split('\n\n').map(p=>`<p>${safeText(p)}</p>`).join('');}
+  function shell(eyebrow,title,body,buttons=''){screen.innerHTML=`<div class="panel"><div class="eyebrow">${eyebrow}</div>${title?`<h2>${title}</h2>`:''}${body}${buttons}</div>`;save();}
+  function btn(label,action,cls='primary'){return `<button class="${cls}" data-action="${action}" type="button">${label}</button>`;}
+  function go(n){state.step=n;render();screen.classList.remove('in');void screen.offsetWidth;screen.classList.add('in');window.scrollTo(0,0);}
+  const startText='يمكن السنة اللي فاتت عدت علينا بأيام كتير ومواقف مختلفة ويمكن مش كل حاجة كانت سهلة أو زي ما تمنينا\n\nبس وسط كل التفاصيل دي فيه حاجة أنا ممتن ليها من قلبي وهي إنك كنتي موجودة في حكايتي\n\nأنا مش داخل سنة جديدة وخلاص أنا داخلها وأنا عندي أمنية كبيرة إننا نعيش فيها لحظات أحلى ونضحك من قلبنا ونفضل قريبين ونكون لبعض راحة وفرحة وسند\n\nنفسي كل يوم في السنة دي يجيبلك سبب جديد تبتسمي عشانه ونفسي أكون من الناس اللي وجودهم بيطمن قلبك وبيخلي يومك أحلى\n\nكل سنة وإنتي أقرب لقلبي وكل سنة وأنا بتمنى أشوفك مبسوطة ومحققة كل اللي بتحلمي بيه ❤️🥹';
+  const finalText='قبل ما الرحلة تخلص عايز أقولك كلام يمكن مهما طال مش هيوصف كل اللي جوايا\n\nأنا بحب وجودك في حياتي وبحب تفاصيلك الصغيرة وبحب إن فيه شخص لما ييجي في بالي ألاقي نفسي بتمنى له الخير والفرحة من كل قلبي\n\nيمكن مش كل مرة بعرف أعبّر ويمكن ساعات الكلام بيقف ومبعرفش أقول اللي حاسه بالشكل اللي يليق بيكي بس ده عمره ما يقلل من مكانتك عندي ولا من قد إيه إنتي فارقة معايا\n\nنفسي السنة دي تكون مليانة أيام حلوة ليكي ونجاحات تفرح قلبك وضحكات متخلصش وراحة بال تستاهليها ونفسي لما تتعبي تلاقي كلام يهون عليكي ولما تفرحي تلاقي حد يفرحلك بجد\n\nأنا مش بطلب من الأيام إنها تكون مثالية ولا بوعدك إن كل حاجة هتبقى سهلة لكن بتمنى نعرف نحافظ على الحلو اللي بينا ونفضل نختار القرب والاهتمام والكلام الحلو حتى وسط زحمة الحياة\n\nولو هبدأ 2027 بأمنية واحدة فهي إن السنة دي تسيب في قلبك ذكريات جميلة وإن كل يوم فيها يقربك من أحلامك وإننا نفضل نلاقي في بعض سبب للابتسامة والاطمئنان\n\nشكرا إنك جزء من حكايتي وشكرا على كل لحظة حلوة وكل إحساس جميل وكل مرة خليتي الدنيا ألطف من غير ما تاخدي بالك\n\nكل سنة وإنتي حبيبتي وأغلى من الكلام وكل سنة وإنتي بخير وقلبك مليان فرحة وحب وطمأنينة ❤️❤️🥹🫂';
+  function render(){
+    document.getElementById('stage').textContent='المرحلة '+(state.step+1).toLocaleString('ar-EG')+' من ٩';
+    document.getElementById('backBtn').classList.toggle('hidden',!state.step);
+    document.getElementById('resetBtn').classList.toggle('hidden',!state.step);
+    if(state.step===2&&state.love)return reply(state.love);
+    if(state.step===4&&state.quiz)return result();
+    progress.style.width=((Math.min(state.step,8)+1)/steps*100)+'%';
+    switch(state.step){
+      case 0:
+        shell('A LITTLE LOVE FOR 2027','سنة جديدة وحكاية لسه مكملة ❤️',`<div class="ornament">✦ ♡ ✦</div><p class="lead">عملتلك الرحلة دي عشان السنة الجديدة تبدأ بكلام من قلبي\nوعشان أقولك إن وجودك عندي مش حاجة عادية أبدا\nكل تفصيلة هنا معمولة بحب ومستنياكي تكتشفيها واحدة واحدة 🥹💗</p><p class="lead">جاهزة نبدأ 2027 سوا؟</p>`,`<div class="actions">${btn('ابدئي حكايتنا ❤️','start')}</div><p class="note">الرحلة هتحتفظ بتقدمك على نفس الجهاز والمتصفح</p>`);
+        {const l=screen.querySelector('.lead');typeText(l,l.textContent);}
+        break;
+      case 1:
+        shell('CHAPTER 01 · A NEW BEGINNING','أول كلام في سنتنا الجديدة ❤️',`<div class="story">${storyHtml(startText)}</div>`,`<div class="actions">${btn('كمّلي يا حبيبتي 🥹','next')}</div>`);
+        break;
+      case 2:
+        shell('CHAPTER 02 · ONE QUESTION','بعد كل الكلام ده عندي سؤال صغير 🥹',`<p class="lead">عايز أسألك سؤال وجاوبي براحتك خالص</p><h1>بتحبيني؟ ❤️</h1>`,`<div class="actions">${btn('آه بحبك ❤️','yes')}${btn('لا 💔','no','secondary')}</div>`);
+        break;
+      case 3:
+        shell('CHAPTER 03 · YOUR ANSWER','طيب بتحبيني قد إيه؟ 💗',`<p class="lead">عايز إجابة من قلبك المرة دي\nاختاري النسبة اللي تعبّر عن إحساسك 🥹</p><div class="percent" id="pct">${state.percent}%</div><input class="range" id="range" type="range" min="0" max="100" step="10" value="${state.percent}"><p class="small">من 0% لحد 100% وكل اختيار ليه رسالة مخصوص</p><div id="percentMsg" class="lead"></div>`,`<div class="actions">${btn('دي إجابتي ❤️','percentDone')}</div>`);
+        const range=document.getElementById('range');const msg=document.getElementById('percentMsg');
+        const update=()=>{state.percent=Number(range.value);document.getElementById('pct').textContent=state.percent+'%';msg.textContent=percentMessage(state.percent)+(state.percent===100?'\n\n🔓 رسالة مخصوص ليكي\nالمية دي هشيلها في قلبي زي أغلى حاجة\nومن ناحيتي هحاول كل يوم أخليكي تحسي إنك متشالة في عيني، بالاهتمام قبل الكلام 🫂💞':'');save();};
+        range.addEventListener('input',update);update();break;
+      case 4:
+        shell('CHAPTER 04 · A LITTLE GAME','يلا نلعب شوية يا قلبي ❤️',`<p class="lead">أربع أسئلة صغيرة وإجاباتك هتخليني أعرف اختياراتك الحلوة\nاختاري اللي شبهك من غير تفكير كتير 🥹</p><div id="quiz"></div>`,`<div class="actions">${btn('اعرف النتيجة 💗','quizDone')}</div>`);
+        renderQuiz();break;
+      case 5:
+        const env=[['الماضي','💌','كل ذكرى حلوة بتفضل عايشة جوانا مهما الوقت عدى\n\nأنا بحب إن اللحظات الصغيرة بتتحول مع الأيام لحاجات غالية نفتكرها ونبتسم\n\nولو فيه لحظة حلوة جمعتنا فأتمنى تفضل دايما ذكرى دافية في قلبك زي ما هي في قلبي ❤️'],['الحاضر','🌷','عايزك تعرفي إنك غالية عندي أكتر من ما الكلام بيعرف يوصف\n\nوجودك بيفرق معايا ورسالتك ممكن تحسن يوم كامل وكلامك ليه مكان خاص عندي\n\nأتمنى تحسي دايما إنك متقدرة ومحبوبة وإن فيه حد بيتمنى يشوفك بخير وبيفرح لفرحتك من قلبه 🥹'],['المستقبل','✨','لما أفكر في السنة اللي جاية بتمنى أشوفك بتحققي أحلامك واحدة واحدة\n\nونعمل ذكريات جديدة ونضحك على تفاصيل صغيرة ونفضل نشجع بعض ونفرح بنجاح بعض\n\nمش عارف الأيام مخبية إيه لكن أتمنى يكون فيها لينا لحظات كتير تستاهل تتحكي وتتفتكر ❤️']];
+        shell('CHAPTER 05 · SECRET LETTERS','ثلاث رسائل مستخبية مستنياكي 💌',`<p class="lead">كل ظرف جواه كلام من قلبي\nافتحيهم واحد واحد واكتشفي رسالتك</p><div class="envelopes">${env.map((e,i)=>`<button class="envelope ${state.opened.includes(i)?'opened':''}" data-envelope="${i}" ><span class="symbol">${state.opened.includes(i)?'💖':'✉️'}</span>${e[0]}<div class="small">${state.opened.includes(i)?'اتفتح، اقريه تاني':'افتحي الظرف'}</div></button>`).join('')}</div><div id="envText" class="story"></div><p class="small">${state.opened.length} من 3 أظرف اتفتحوا</p>`,`<div class="actions">${btn('كمّلي للمفاجأة 🎁','envelopesDone')}</div>`);
+        document.querySelectorAll('[data-envelope]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.envelope);if(!state.opened.includes(i))state.opened.push(i);save();document.querySelectorAll('[data-envelope]').forEach(x=>{const j=Number(x.dataset.envelope);x.classList.toggle('opened',state.opened.includes(j));x.querySelector('.symbol').textContent=state.opened.includes(j)?'💖':'✉️';x.querySelector('.small').textContent=state.opened.includes(j)?'اتفتح، اقريه تاني':'افتحي الظرف'});screen.querySelector('.actions').previousElementSibling.textContent=state.opened.length+' من 3 أظرف اتفتحوا';document.getElementById('envText').innerHTML=storyHtml(env[i][2]);document.querySelector('#envText').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+        break;
+      case 6:
+        shell('CHAPTER 06 · A SECRET GIFT','وصلتي للمفاجأة اللي خبّيتها ليكي 🎁',`<div class="box ${state.gift?'open':''}" aria-hidden="true"><i class="base"></i><i class="lid"></i></div><p class="lead">المرة دي الهدية مش مجرد حاجة تتفتح\nدي رسالة أتمنى تفضل معاكي وتفكرك قد إيه إنتي تستاهلي كل حاجة حلوة</p><div id="giftText" class="story ${state.gift?'':'hidden'}">${storyHtml('إنتي تستاهلي حب صادق واهتمام من القلب وفرحة متتخباش وراحة بال من غير قلق\n\nمتقلليش أبدا من نفسك ولا من أحلامك وخليكي دايما فاكرة إن ليكي قيمة كبيرة وإنك تستاهلي تشوفي أحلامك بتتحقق\n\nأتمنى 2027 تفاجئك بحاجات جميلة وتفتحلك أبواب الخير وتديكي أسباب كتير تضحكي وتفرحي\n\nودي هديتي ليكي كلام طالع من قلبي ومعاه أمنية إن أيامك كلها تكون أحن وأجمل ❤️🥹')}</div>`,`<div class="actions">${state.gift?btn('كمّلي لآخر رسالة ❤️','next'):btn('افتحي هديتك ❤️','openGift')}</div>`);
+        break;
+      case 7:
+        shell('CHAPTER 07 · FROM MY HEART','فيه كلام لازم أقولهولك ❤️',`<div class="story">${storyHtml(finalText)}</div>`,`<div class="actions">${btn('آخر خطوة يا حبيبتي 🥹','next')}</div>`);
+        break;
+      default:
+        shell('HAPPY NEW YEAR · 2027','كل سنة وإنتي حبيبتي ❤️',`<div class="ornament">✦ ✧ ♡ ✧ ✦</div><h1 dir="ltr">HAPPY NEW YEAR</h1><canvas class="sky" id="sky" role="img" aria-label="2027"></canvas><p class="lead">سنة جديدة وأمنيات كتير حلوة\nوأجمل أمنية إن قلبك يفضل مبسوط ومطمن\n\nأتمنى نعيش فيها ذكريات أجمل ونفضل قريبين من بعض\nبحبك ❤️🥹💗</p><p class="small">A new year and more beautiful memories together</p>`,`<div class="actions">${`<a class="primary reply" href="${replyLink()}" target="_blank" rel="noopener">ردي عليا 💌</a>`+btn('عيشي الرحلة من الأول ↺','restart','secondary')}</div>`);
+        sky();
+    }
+  }
+  function reply(a){if(a==='no'){document.getElementById('backBtn').classList.add('hidden');return shell('THE END','الرحلة خلصت هنا 🤍',`<p class="lead">إجابتك على راسي ومفيش أي زعل منك\nبتمنالك من قلبي سنة كلها خير وراحة وفرحة</p>`);}
+    shell('YAY','قلبي بيرقص من الفرحة 🥹💞',`<p class="lead">أحلى «آه» سمعتها\nوأنا كمان بحبك، وأكتر مما تتخيلي ❤️</p>`,`<div class="actions">${btn('كمّلي يا روح قلبي 💗','next')}</div>`);}
+  function result(){shell('YOUR LITTLE ANSWERS','خلصتي اللعبة يا قمر 🥹❤️',`<p class="lead">إجاباتك خلتني أعرف شوية تفاصيل حلوة عن اللي بتحبيه وبتتمنيه\n\nبس عايز أقولك إن الحب أكبر من إنه يتحسب في كام سؤال أو نتيجة\nأجمل حاجة فيه إنه يظهر في الاهتمام والصدق والتفاصيل الصغيرة\n\nوصلتي لقلبي بإجاباتك وبوجودك هنا 💗</p>`,`<div class="actions">${btn('افتحي الرسائل السرية 💌','next')}</div>`);}
+  function modal(on){document.getElementById('modal').classList.toggle('hidden',!on);if(on)document.getElementById('noReset').focus();}
+  // اكتب رقمك هنا بكود الدولة من غير + (مثال: 2010XXXXXXXX)، أو سيبه فاضي وهي تختارك من جهات الاتصال
+  const MY_NUMBER='201205644049';
+  function replyLink(){return 'https://wa.me/'+MY_NUMBER+'?text='+encodeURIComponent('خلصت رحلة 2027 بتاعتنا 🥹❤️\nنسبة حبي ليك: '+state.percent+'%\nوعايزة أقولك: ');}
+  function percentMessage(v){const m={0:'حتى لو اخترتي صفر أنا لسه بتمنى ليكي كل الخير والفرحة ❤️',10:'عشرة في المية؟ هعتبرها بداية حكاية ولسه فيها مساحة لحاجات حلوة 🥹',20:'لسه فيه مساحة نزود فيها الضحك والاهتمام والكلام الحلو 💗',30:'أنا طماع شوية وكنت أتمنى رقم أكبر بس اختيارك على راسي 😂❤️',40:'قربنا من النص وأنا لسه عندي كلام حب كتير متقالش 🥹',50:'نص بالنص؟ طب خلينا نخلي الأيام تزود الحلو بينا ❤️',60:'النسبة دي حلوة وخلت ابتسامتي تكبر شوية 💗',70:'سبعين في المية؟ كده قلبي بدأ يطمن ويفرح 🥹',80:'تمانين؟ طب أنا كده هفضل أفتكر الرقم ده كتير ❤️',90:'فاضل عشرة بس وأنا هعتبرهم أحلى عشرة في الرحلة دي 💞',100:'مية في المية؟ دي إجابة تستاهل رسالة مخصوص من قلبي ❤️'};return m[v]||'';}
+  const questions=[
+    ['لو يومك كان صعب هتحبي أعمل إيه عشان أخفف عنك؟',['أسمعك وأفضل جنبك','أقولك كلام يفرحك','أحاول أضحكك','أسيبلك مساحة وأطمن عليكي']],
+    ['لو عندنا يوم كامل نقضيه سوا تختاري إيه؟',['نتكلم بالساعات','نخرج ونكتشف مكان جديد','نتفرج على فيلم ونضحك','نعمل ذكريات بسيطة وحلوة']],
+    ['إيه أكتر حاجة تتمنيها لينا في 2027؟',['نفضل قريبين من بعض','نحقق أحلامنا ونشجع بعض','نعيش ذكريات كتير','كل ده وأكتر ❤️']],
+    ['لو هتوصفي إحساسك ناحيتي بكلمة تختاري إيه؟',['حب','ونس وراحة','اهتمام واشتياق','كل الكلمات الحلوة']]
+  ];
+  function renderQuiz(){const q=document.getElementById('quiz');q.innerHTML=questions.map((item,i)=>`<div style="margin:20px 0"><p><b>${i+1} · ${item[0]}</b></p><div class="grid">${item[1].map((a,j)=>`<button class="choice ${state.answers[i]===j?'selected':''}" aria-pressed="${state.answers[i]===j}" data-q="${i}" data-a="${j}">${a}</button>`).join('')}</div></div>`).join('');q.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{state.answers[Number(b.dataset.q)]=Number(b.dataset.a);save();q.querySelectorAll('[data-q="'+b.dataset.q+'"]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});}));}
+  function action(name){
+    switch(name){
+      case 'start':play();go(1);break;
+      case 'next':go(Math.min(8,state.step+1));break;
+      case 'yes':state.love='yes';render();hearts();break;
+      case 'no':state.love='no';render();break;
+      case 'percentDone':go(4);break;
+      case 'quizDone':if(state.answers.filter(Number.isInteger).length<4){toast('جاوبي على الأسئلة الأربعة الأول ❤️');return;}state.quiz=true;go(4);break;
+      case 'envelopesDone':if(state.opened.length<3){toast('لسه فيه ظرف مستنيكي افتحي التلاتة 💌');return;}go(6);break;
+      case 'openGift':state.gift=true;render();hearts();break;
+      case 'restart':modal(true);break;
+    }
+  }
+  screen.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)action(b.dataset.action);});
+  const play=()=>music.play().catch(()=>toast('الأغنية مش راضية تشتغل دلوقتي، كمّلي عادي وجربي تاني ❤️'));
+  music.volume=.7;
+  musicBtn.addEventListener('click',()=>music.paused?play():music.pause());
+  music.addEventListener('play',()=>musicBtn.textContent='♫ إيقاف الموسيقى');
+  music.addEventListener('pause',()=>musicBtn.textContent='♫ تشغيل الموسيقى');
+  music.addEventListener('error',()=>toast('الأغنية ماحمّلتش، اتأكدي من النت وجربي تاني'));
+  document.getElementById('vol').addEventListener('input',e=>music.volume=Number(e.target.value));
+  document.getElementById('backBtn').addEventListener('click',()=>{if(state.step===2)state.love=null;if(state.step===4&&state.quiz){state.quiz=false;render();return;}go(Math.max(0,state.step-1));});
+  document.getElementById('resetBtn').addEventListener('click',()=>modal(true));
+  document.getElementById('noReset').addEventListener('click',()=>modal(false));
+  document.getElementById('yesReset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}state=fresh();music.pause();music.currentTime=0;modal(false);go(0);});
+  addEventListener('keydown',e=>{if(e.key==='Escape')modal(false)});
+  document.getElementById('fullBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){toast('ملء الشاشة غير متاح في المتصفح ده');}});
+  render();
+})();
+</script>
+</body>
+</html>
